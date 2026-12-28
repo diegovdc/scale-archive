@@ -1,0 +1,3 @@
+[submodule "resources/narenratan-scale-library"]
+	path = resources/narenratan-scale-library
+	url = https://github.com/narenratan/scale-library.git
