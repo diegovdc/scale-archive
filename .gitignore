@@ -6,3 +6,4 @@
 # macOS metadata
 **/.DS_Store
 **/._*
+resources/*.zip

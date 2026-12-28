@@ -21,8 +21,10 @@ For each archive, generation writes:
   listing.
 - `resources/data-sets/<archive-name>/<id>.edn` — one EDN file per scale.
 
-Archives are generated from their bundled source files. SCL files that cannot
-be parsed are skipped with a warning instead of aborting the whole archive.
+Archives are generated from source zips placed in `resources/`. The source
+zips are not tracked by Git; download them from the URLs below to regenerate
+the datasets. SCL files that cannot be parsed are skipped with a warning
+instead of aborting the whole archive.
 
 ```clojure
 (require '[archive.datasets :as datasets])
@@ -75,11 +77,7 @@ as a dependency from another directory.
 
 ## Resources
 
-- `resources/scales.zip` — Scala scale archive, from
-  https://huygens-fokker.org/docs/scales.zip
-- `resources/SD-53_v.2_scala_files (1).zip` — Semantic Danielou 53 scale
-  files, from
-  https://www.semantic-danielou.com/semantic-danielou-53/download-and-installation-semantic-danielou-53/
+- `resources/data-sets/` — generated directory and per-scale EDN files.
 - `resources/narenratan-scale-library/` — git submodule for
   https://github.com/narenratan/scale-library. Only the scale data in its
   `scales/` directory may be used; none of its code should be used.
@@ -90,6 +88,15 @@ as a dependency from another directory.
   ```sh
   git submodule update --remote resources/narenratan-scale-library
   ```
+
+Source zips are not committed and are ignored by Git. To regenerate the
+datasets, place them in `resources/`:
+
+- `resources/scales.zip` — Scala scale archive, from
+  https://huygens-fokker.org/docs/scales.zip
+- `resources/SD-53_v.2_scala_files (1).zip` — Semantic Danielou 53 scale
+  files, from
+  https://www.semantic-danielou.com/semantic-danielou-53/download-and-installation-semantic-danielou-53/
 
 ## Tests
 
